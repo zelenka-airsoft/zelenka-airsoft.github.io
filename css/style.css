@@ -822,3 +822,24 @@ body{transition:color .4s}
 .h-head{background:#26241d}
 .chrono-steps::before{border-top-color:var(--coyote)}
 .tool[aria-pressed=true]{color:#121210}
+
+/* ===== ПРОГРЕС ПРОКРУТКИ У ВИГЛЯДІ КУЛІ: трасер (градієнт) + куля, що летить через animation-timeline ===== */
+.progress{top:2px;height:3px;background:linear-gradient(90deg,transparent,rgba(200,160,50,.25) 40%,rgba(242,214,130,.9));
+  box-shadow:0 0 8px rgba(200,160,50,.45);transform:scaleX(var(--sp,0))}
+.bullet{position:fixed;top:0;left:0;z-index:21;width:18px;height:7px;pointer-events:none;
+  border-radius:1px 60% 60% 1px / 1px 50% 50% 1px;
+  background:linear-gradient(180deg,#f2d98a 0%,#c8a032 45%,#8a6418 100%);
+  box-shadow:0 0 6px rgba(242,214,130,.8),-3px 0 0 -1px #6b4c12;
+  transform:translateX(calc(var(--sp,0) * (100vw - 18px)))}
+.bullet::before{content:"";position:absolute;left:-4px;top:1px;width:4px;height:5px;background:#9a7a3a;border-radius:1px}
+@supports (animation-timeline:scroll()){
+  .progress{animation:grow linear both;animation-timeline:scroll(root)}
+  .bullet{animation:fly linear both;animation-timeline:scroll(root)}
+}
+@keyframes fly{from{transform:translateX(0)}to{transform:translateX(calc(100vw - 18px))}}
+@media (max-width:640px){.bullet{width:14px;height:6px}}
+.bullet{top:1px;width:26px;height:10px;transform:translateX(calc(var(--sp,0) * (100vw - 26px)))}
+.bullet::before{left:-6px;top:1px;width:6px;height:8px}
+.progress{top:4px}
+@keyframes fly{from{transform:translateX(0)}to{transform:translateX(calc(100vw - 26px))}}
+@media (max-width:640px){.bullet{width:20px;height:8px}.bullet::before{height:6px}.progress{top:3px}}

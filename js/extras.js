@@ -476,3 +476,12 @@ new MutationObserver(() => {
   if (mi('form-status').classList.contains('st-ok')) store.add('join:' + (window._lastJoin || ''));
 }).observe(mi('form-status'), { attributes: true, attributeFilter: ['class'] });
 mi('join-form').addEventListener('submit', () => { window._lastJoin = phoneDigits(mi('f-phone').value); });
+
+/* Запасний варіант для браузерів без animation-timeline: рахуємо прокрутку в JS */
+if (!CSS.supports('animation-timeline: scroll()')) {
+  const setSP = () => {
+    const max = document.documentElement.scrollHeight - innerHeight;
+    document.documentElement.style.setProperty('--sp', max > 0 ? (scrollY / max).toFixed(4) : 0);
+  };
+  addEventListener('scroll', setSP, { passive: true }); setSP();
+}
